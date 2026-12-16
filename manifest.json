@@ -1,0 +1,17 @@
+{
+  "manifest_version": 1,
+  "name": "Photo Mode",
+  "description": "Photo mode for Guild Wars 2 with adjustable framing, screenshots, filters and an emote selector. Created for my wife Mizutsune.8570, who can't live without showing her beauty to the world.",
+  "version": "1.60.5",
+  "namespace": "howl.photomode",
+  "package": "PhotoMode.dll",
+  "contributors": [
+    {
+      "name": "Howl.5796",
+      "username": "Howl.5796"
+    }
+  ],
+  "dependencies": {
+    "bh.blishhud": "^1.0.0"
+  }
+}

@@ -1,77 +1,52 @@
-# 📸 PhotoMode
+# Photo Mode for Guild Wars 2
 
-**A feature-rich photography module for Guild Wars 2, powered by Blish HUD.**
+Photo Mode is a Blish HUD module that provides an in-game composition toolbar and photo controls for Guild Wars 2. It combines framing guides, screenshot capture, visual filters, and an emote browser in one interface.
 
-PhotoMode is designed to enhance your in-game photography experience, giving you the tools to capture, customize and share beautiful moments across Tyria.
+## Features
 
-Whether you're creating stunning character portraits, capturing breathtaking landscapes or simply expressing yourself through emotes, PhotoMode provides a collection of photography tools in one convenient interface.
+### Composition and framing
+- Toggleable composition guides: rule of thirds, golden ratio, center, diagonals, and grid.
+- Adjustable photo frames, including common aspect ratios and shaped frames such as square, circle, diamond, hexagon, and heart.
+- Move the crop area directly and adjust its zoom and horizontal/vertical offsets.
+- Customize the frame outline color.
 
----
+### Screenshots
+- Capture the foreground game window and save screenshots as PNG files.
+- Crop captures to the selected framing area.
+- Shaped frames produce transparent areas outside the selected shape.
+- Open the screenshots folder from the toolbar.
 
-## ✨ Features
+### Photo filters
+- Choose from no filter, black and white, sepia, warm, cool, and vivid.
+- Filters are applied to the saved screenshot while retaining a single image file.
 
-### 📷 Photography & Screenshots
-- Dedicated photography interface.
-- Capture screenshots directly from the module.
-- Customizable framing and composition.
-- Tools designed to help you create better in-game shots.
+### Photo-mode controls
+- Toggle the Guild Wars 2 HUD and configure HUD hiding during a photo.
+- Option to show the character's name in the captured image.
+- Optional capture countdown and configurable keyboard shortcuts.
+- On-screen status and capture feedback.
 
-### 🎨 Visual Customization
-- Multiple visual filters to enhance your screenshots.
-- Customizable decorative frames.
-- Screen tint effects.
-- Composition guides to help position your shots.
-- Adjustable interface positioning.
+### Toolbar and interface
+- Switch the toolbar between horizontal top-edge and vertical left-edge layouts.
+- Customize toolbar appearance, background tint, opacity, and menu scale.
+- Select the interface language (English, Spanish, French, or German).
+- Restore the module's default settings.
 
-### 🎭 Emote Browser
-- Browse available character emotes.
-- Dedicated emote catalog.
-- Easily interact with the emote system.
-- Quickly find and use emotes to create the perfect photographic moment.
+### Emote browser
+- Browse the module's emote command catalogue across multiple pages.
+- Select an emote to send its chat command in Guild Wars 2.
 
-### 🖥️ User Interface
-- Clean and intuitive interface.
-- Organized photography controls.
-- Customizable menu positioning.
-- Switch between top-screen and left-side menu layouts.
-- Designed to integrate naturally with Blish HUD.
+### Settings
+The module saves its configurable preferences, including toolbar layout, language, colors, framing, guide, filter, zoom, offsets, opacity, and other photo-mode options. Open submenus are not persisted.
 
----
+## Requirements
+- Guild Wars 2
+- Blish HUD 1.0 or later
 
-## 🚀 Installation
+## Installation
+1. Build the project using the provided `PhotoMode.csproj` and a compatible Blish HUD development environment.
+2. Install the generated `PhotoMode.bhm` package using Blish HUD's module installation process.
+3. Launch Guild Wars 2 with Blish HUD running and open Photo Mode from its module interface.
 
-1. Install [Blish HUD](https://blishhud.com/).
-2. Open Blish HUD.
-3. Navigate to the Module Manager.
-4. Search for **PhotoMode**.
-5. Install and enable the module.
-
----
-
-## 📋 Requirements
-
-- Guild Wars 2.
-- Blish HUD.
-- Windows operating system.
-
----
-
-## 🔄 Updates
-
-PhotoMode is actively developed and improved with new features, enhancements and bug fixes.
-
-Check this repository for the latest releases and development updates.
-
----
-
-## 👨‍💻 Author
-
-**HowlJenkins95**
-
-Created with ❤️ for the Guild Wars 2 community.
-
----
-
-## 📜 License
-
-License information will be added when determined.
+## Notes
+Screenshot capture copies pixels from the foreground window's client area. The resulting dimensions therefore depend on the actual game window resolution and the selected crop.

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>PhotoMode</AssemblyName>
+    <RootNamespace>PhotoMode</RootNamespace>
+    <Platforms>AnyCPU;x64</Platforms>
+    <!-- Blish HUD ya trae sus dependencias cargadas: no las empaquetamos en el .bhm -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BlishHUD" Version="1.*" ExcludeAssets="runtime" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="WindowsInput">
+      <HintPath>$(MSBuildProjectDirectory)\WindowsInput.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="WindowsInput_Std">
+      <HintPath>$(MSBuildProjectDirectory)\WindowsInput_Std.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Empaqueta DLL + manifest.json en bin\...\PhotoMode.bhm -->
+  <Target Name="PackageBhm" AfterTargets="Build">
+    <ItemGroup>
+      <BhmFile Include="$(OutDir)$(AssemblyName).dll" />
+      <BhmFile Include="$(MSBuildProjectDirectory)\manifest.json" />
+      <BhmFile Include="$(MSBuildProjectDirectory)\WindowsInput.dll" />
+      <BhmFile Include="$(MSBuildProjectDirectory)\WindowsInput_Std.dll" />
+    </ItemGroup>
+    <RemoveDir Directories="$(IntermediateOutputPath)bhm" />
+    <Copy SourceFiles="@(BhmFile)" DestinationFolder="$(IntermediateOutputPath)bhm" />
+    <Delete Files="$(OutDir)PhotoMode.bhm" />
+    <ZipDirectory SourceDirectory="$(IntermediateOutputPath)bhm" DestinationFile="$(OutDir)PhotoMode.bhm" />
+  </Target>
+
+</Project>
