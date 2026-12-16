@@ -5,6 +5,7 @@
   "version": "1.60.5",
   "namespace": "howl.photomode",
   "package": "PhotoMode.dll",
+  "url": "https://github.com/HowlJenkins95/PhotoMode",
   "contributors": [
     {
       "name": "Howl.5796",
