@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <LangVersion>latest</LangVersion>
     <AssemblyName>PhotoMode</AssemblyName>
@@ -36,7 +36,7 @@
     </ItemGroup>
     <RemoveDir Directories="$(IntermediateOutputPath)bhm" />
     <Copy SourceFiles="@(BhmFile)" DestinationFolder="$(IntermediateOutputPath)bhm" />
-    <Delete Files="$(OutDir)PhotoMode.bhm" />
+    <Delete Files="$(OutDir)PhotoMode.bhm" ContinueOnError="true" />
     <ZipDirectory SourceDirectory="$(IntermediateOutputPath)bhm" DestinationFile="$(OutDir)PhotoMode.bhm" />
   </Target>
 
